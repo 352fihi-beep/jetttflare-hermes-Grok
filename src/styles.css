@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #05070b;
+  --color-surface: #0c141c;
+  --color-surface-2: #13202a;
+  --color-fg: #e7f4f6;
+  --color-muted: #8aa0a8;
+  --color-line: #1c3038;
+  --color-primary: #5ee7ff;
+  --color-accent: #e8b15a;
+  --font-sans: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    background: var(--color-bg);
+    color: var(--color-fg);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-primary) 35%, transparent);
+  }
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 3px,
+    color-mix(in srgb, var(--color-primary) 7%, transparent) 3px 4px
+  );
+}
+
+.hud-tick {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-primary) 35%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin-slow {
+    animation: none !important;
+  }
+}

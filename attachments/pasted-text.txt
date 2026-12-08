@@ -1,0 +1,31 @@
+Chat-first, not config-first, is the core refactor. Hermes' built-in dashboard is a management UI for settings, API keys and session monitoring, while Grok opens straight into one input box. Everything else follows from flipping that.
+
+**Phase 1: shell (highest impact)**
+
+- Land on chat, with one input and streaming output. Move config, keys, skills and cron into a side drawer.
+- Replace nav pages with mode chips: Chat, Research, Build, Schedule.
+- Add a workspace picker. A fresh chat starts wherever the dashboard process was launched, which is useless from a phone.
+- Render tool calls as collapsed cards you can expand, never raw logs.
+- Make approvals inline Approve, Deny and Always buttons. Hermes Studio already does inline approve/deny, so copy that pattern.
+
+**Phase 2: mobile APK**
+
+- Use a bottom-anchored composer, bottom sheets and thumb-reach actions.
+- Add voice input and push notifications for approvals and finished cron jobs.
+- Ship one PWA/React codebase and wrap it in Capacitor for the APK, so you don't maintain two UIs.
+
+**Phase 3: speed**
+
+- Aim for first paint under 100ms, with skeleton loaders and optimistic message send.
+- Avoid shelling out to read agent state. Hermes Control Interface cut agent-state reads from about 3000ms to about 100ms by dropping subprocess calls. Read config and DB files directly or cache them.
+- Stream over SSE or WebSocket with reconnect and resume.
+
+**Phase 4: architecture**
+
+- Layers: Hermes core → thin FastAPI gateway (SSE and auth) → shared API client → design-system components → web and mobile shells.
+- Use the OpenAI-compatible endpoint Hermes already exposes (port 8642 in the NemoClaw setup) as the contract. Don't invent a new protocol.
+- Add auth that's one tap: Nous Portal OAuth, plus a QR pairing flow for the phone.
+
+**Strategy call:** don't start from zero. Hermes WebUI already claims near 1:1 CLI parity. Fork it, or contribute to it, then apply Phases 1 to 3 on top. That gets you to a Grok-feel product in days, not months.
+
+Say "dump phase 1" and I'll ship the full chat-first shell code (React + Tailwind, SSE streaming, tool cards, approval buttons) in one go.

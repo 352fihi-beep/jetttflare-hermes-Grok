@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "SecretaryOS",
+      "hasCanvas": false,
+      "bodyTextLen": 217,
+      "bodyTextHash": "50ecb8f77a8faaaa2185453cdb52fc4f0d78fe27f476d940e2cb57af1c40286e",
+      "bodyTextPrefix": "Hermes Answers: Grok, then this device Phone Chat Look up Make L",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "SecretaryOS",
+      "hasCanvas": false,
+      "bodyTextLen": 217,
+      "bodyTextHash": "50ecb8f77a8faaaa2185453cdb52fc4f0d78fe27f476d940e2cb57af1c40286e",
+      "bodyTextPrefix": "Hermes Answers: Grok, then this device Phone Chat Look up Make L",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}
